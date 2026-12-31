@@ -29,4 +29,4 @@ Disallow: /.git/
 
 Content-Signal: ai-train=no, search=yes, ai-input=no
 
-Sitemap: https://yuki-az-23.github.io/noit-awesome-animations/sitemap.xml
+Sitemap: https://animation.noit2.com/sitemap.xml

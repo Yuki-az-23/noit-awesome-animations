@@ -1,20 +1,20 @@
 {
   "linkset": [
     {
-      "anchor": "https://yuki-az-23.github.io/noit-awesome-animations/",
+      "anchor": "https://animation.noit2.com/",
       "item": [
         {
-          "href": "https://yuki-az-23.github.io/noit-awesome-animations/openapi.json",
+          "href": "https://animation.noit2.com/openapi.json",
           "rel": "service-desc",
           "type": "application/openapi+json"
         },
         {
-          "href": "https://yuki-az-23.github.io/noit-awesome-animations/docs/api/",
+          "href": "https://animation.noit2.com/docs/api/",
           "rel": "service-doc",
           "type": "text/html"
         },
         {
-          "href": "https://yuki-az-23.github.io/noit-awesome-animations/healthz",
+          "href": "https://animation.noit2.com/healthz",
           "rel": "status",
           "type": "text/plain"
         }
