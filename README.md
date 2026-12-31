@@ -84,7 +84,7 @@ Keep the visual style and add prefers-reduced-motion support.
 ## Validate Agent Setup
 
 ```bash
-bash scripts/validate-agent-ready.sh https://yuki-az-23.github.io/noit-awesome-animations
+bash scripts/validate-agent-ready.sh https://animation.noit2.com
 ```
 
 ## Credits
