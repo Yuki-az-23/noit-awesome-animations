@@ -2,9 +2,9 @@
 
 Collection of HTML, CSS, and JavaScript animation demos.
 
-- 70+ demos
+- 82 demos
 - 14 categories
-- No build setup
+- No build setup to use a demo
 - Easy to copy and adapt
 
 Created by YUKI-AZ-23.
@@ -18,6 +18,10 @@ Created by YUKI-AZ-23.
 ## Use With AI Agents
 
 This repo supports direct agent usage.
+
+- To copy a prompt, open the gallery page and select "Use cases and prompt" on a card.
+- To connect an agent through the Model Context Protocol (MCP) or WebMCP, read docs/agent-guide.md.
+- To use a demo in Payload, EmDash, Strapi, Directus, Sanity or WordPress, read docs/cms-guide.md.
 
 Option:
 
@@ -58,6 +62,9 @@ Keep the visual style and add prefers-reduced-motion support.
 - 13-micro-interactions/
 - 14-svg-animations/
 - assets/
+- catalog.json (purpose, use cases and device notes of each demo)
+- mcp/ (local MCP server)
+- docs/
 
 ## Agent Discovery Endpoints
 
@@ -77,9 +84,13 @@ Keep the visual style and add prefers-reduced-motion support.
 ## Validate Agent Setup
 
 ```bash
-bash scripts/validate-agent-ready.sh https://noit2.com
+bash scripts/validate-agent-ready.sh https://yuki-az-23.github.io/noit-awesome-animations
 ```
+
+## Credits
+
+These demos take visual ideas from the portfolio of [Shimi Volkovich](https://shimiv.design/work/cato-client): 3D Phone Scroll Showcase, Isometric Screen Wall, Drag to Rotate Object and Look-At Character. All code and artwork here is original.
 
 ## License
 
-MIT
+MIT, Copyright (c) 2026 YUKI-AZ-23. See LICENSE.

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Scroll Timeline</title>
+<meta name="description" content="Progress bar, 3D card entrance and a turning cube with no JavaScript at all">
+<style>
+:root{--bg:#0f0f1a;--text:#f0eff4;--muted:#a9a9bb}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif}
+.intro{min-height:88vh;display:grid;place-content:center;justify-items:center;text-align:center;padding:4rem 1.5rem;gap:1rem}
+.intro h1{font-size:clamp(2.4rem,7vw,5.2rem);line-height:1;letter-spacing:-.04em;max-width:14ch}
+.intro p{color:var(--muted);font-size:1.1rem;line-height:1.6;max-width:46ch}
+.credit{padding:3rem 1.5rem;text-align:center;color:var(--muted);font-size:.85rem;line-height:1.7}.credit a{color:var(--text)}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:4px}
+</style>
+<style>
+.bar{position:fixed;inset:0 0 auto;height:6px;background:#ffd23f;transform-origin:0 0;transform:scaleX(0);z-index:5}
+.wrap{max-width:960px;margin:auto;padding:0 1.25rem}.wrap>h2{font-size:clamp(1.8rem,4vw,2.8rem);margin:18vh 0 .6rem}.wrap>p{color:var(--muted);max-width:56ch;line-height:1.6}
+code{background:#ffffff14;padding:.1em .4em;border-radius:5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;margin-top:2.5rem;perspective:1100px}
+.tile{height:300px;border-radius:20px;padding:1.5rem;display:flex;align-items:end;font-size:1.4rem;font-weight:700;color:#14121f}
+.scene{height:300vh;view-timeline:--scene block}.pin{position:sticky;top:0;height:100vh;display:grid;place-items:center;perspective:1000px;overflow:hidden}
+.cube{--s:min(230px,46vw);width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(34deg)}
+.cube i{position:absolute;inset:0;display:grid;place-items:center;font:800 3.4rem system-ui;color:#14121f;border-radius:14px;transform:var(--t) translateZ(calc(var(--s)/2));background:var(--c)}
+.note{display:none;background:#ffd23f;color:#17130a;padding:1rem;border-radius:10px;margin:1rem auto;max-width:640px}
+@supports not (animation-timeline:view()){.note{display:block}}
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+ .tile{animation:enter linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
+ .cube{animation:spin linear both;animation-timeline:--scene;animation-range:contain}
+ }.bar{animation:grow linear both;animation-timeline:scroll(root)}}
+@keyframes grow{to{transform:scaleX(1)}}
+@keyframes enter{from{opacity:0;transform:translateY(90px) rotateX(-55deg) scale(.86)}}
+@keyframes spin{from{transform:rotateX(-22deg) rotateY(34deg)}50%{transform:rotateX(26deg) rotateY(214deg)}to{transform:rotateX(-22deg) rotateY(394deg)}}
+</style>
+</head>
+<body>
+<div class="bar" aria-hidden="true"></div>
+<header class="intro"><h1>Scroll effects without JavaScript</h1><p>The browser connects each animation to the scroll position. This page has no script.</p><p class="note">This browser does not support CSS scroll timelines yet, so the page shows its final state.</p></header>
+<main><div class="wrap"><h2>Cards that stand up</h2><p><code>animation-timeline: view()</code> follows one element while it crosses the screen.</p>
+<div class="cards"><div class="tile" style="background:#ff8f6b">Entry</div><div class="tile" style="background:#7fd8be">Cover</div><div class="tile" style="background:#a99cff">Contain</div><div class="tile" style="background:#ffd23f">Exit</div><div class="tile" style="background:#8ec9ff">Range</div><div class="tile" style="background:#f5b5d2">Timeline</div></div>
+<h2>A cube that you turn</h2><p>A named <code>view-timeline</code> on the tall section drives an element that is pinned inside it.</p></div>
+<div class="scene"><div class="pin"><div class="cube" role="img" aria-label="Six-sided cube"><i style="--t:rotateY(0deg);--c:#ff8f6b">1</i><i style="--t:rotateY(90deg);--c:#7fd8be">2</i><i style="--t:rotateY(180deg);--c:#a99cff">3</i><i style="--t:rotateY(270deg);--c:#ffd23f">4</i><i style="--t:rotateX(90deg);--c:#8ec9ff">5</i><i style="--t:rotateX(-90deg);--c:#f5b5d2">6</i></div></div></div></main>
+<footer class="credit">Original code © 2026 YUKI-AZ-23, MIT License.<br><a href="../index.html">All demos</a></footer>
+</body>
+</html>

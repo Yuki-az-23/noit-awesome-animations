@@ -263,6 +263,17 @@
   .control-panel::-webkit-scrollbar { width: 4px; }
   .control-panel::-webkit-scrollbar-track { background: transparent; }
   .control-panel::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+  :focus-visible { outline: 2px solid #fff !important; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -286,31 +297,31 @@
 
     <div class="control-group">
       <div class="control-label"><span>Color 1</span><span class="color-value" id="c1Val">#e94560</span></div>
-      <input type="range" class="color-slider" id="color1" min="0" max="360" value="348"
+      <input type="range" class="color-slider" id="color1" aria-label="Color 1 hue" min="0" max="360" value="348"
         style="background:linear-gradient(to right,hsl(0,80%,60%),hsl(60,80%,60%),hsl(120,80%,60%),hsl(180,80%,60%),hsl(240,80%,60%),hsl(300,80%,60%),hsl(360,80%,60%))">
     </div>
 
     <div class="control-group">
       <div class="control-label"><span>Color 2</span><span class="color-value" id="c2Val">#0f3460</span></div>
-      <input type="range" class="color-slider" id="color2" min="0" max="360" value="215"
+      <input type="range" class="color-slider" id="color2" aria-label="Color 2 hue" min="0" max="360" value="215"
         style="background:linear-gradient(to right,hsl(0,80%,60%),hsl(60,80%,60%),hsl(120,80%,60%),hsl(180,80%,60%),hsl(240,80%,60%),hsl(300,80%,60%),hsl(360,80%,60%))">
     </div>
 
     <div class="control-group">
       <div class="control-label"><span>Color 3</span><span class="color-value" id="c3Val">#533483</span></div>
-      <input type="range" class="color-slider" id="color3" min="0" max="360" value="275"
+      <input type="range" class="color-slider" id="color3" aria-label="Color 3 hue" min="0" max="360" value="275"
         style="background:linear-gradient(to right,hsl(0,80%,60%),hsl(60,80%,60%),hsl(120,80%,60%),hsl(180,80%,60%),hsl(240,80%,60%),hsl(300,80%,60%),hsl(360,80%,60%))">
     </div>
 
     <div class="control-group">
       <div class="control-label"><span>Color 4</span><span class="color-value" id="c4Val">#16213e</span></div>
-      <input type="range" class="color-slider" id="color4" min="0" max="360" value="220"
+      <input type="range" class="color-slider" id="color4" aria-label="Color 4 hue" min="0" max="360" value="220"
         style="background:linear-gradient(to right,hsl(0,80%,60%),hsl(60,80%,60%),hsl(120,80%,60%),hsl(180,80%,60%),hsl(240,80%,60%),hsl(300,80%,60%),hsl(360,80%,60%))">
     </div>
 
     <div class="control-group">
       <div class="control-label"><span>Color 5</span><span class="color-value" id="c5Val">#11998e</span></div>
-      <input type="range" class="color-slider" id="color5" min="0" max="360" value="170"
+      <input type="range" class="color-slider" id="color5" aria-label="Color 5 hue" min="0" max="360" value="170"
         style="background:linear-gradient(to right,hsl(0,80%,60%),hsl(60,80%,60%),hsl(120,80%,60%),hsl(180,80%,60%),hsl(240,80%,60%),hsl(300,80%,60%),hsl(360,80%,60%))">
     </div>
   </div>
@@ -318,21 +329,21 @@
   <!-- Animation Speed -->
   <div class="control-group">
     <div class="control-label"><span>Animation Speed</span><span class="color-value" id="speedVal">1.0x</span></div>
-    <input type="range" class="color-slider" id="speedControl" min="0" max="30" value="10"
+    <input type="range" class="color-slider" id="speedControl" aria-label="Animation speed" min="0" max="30" value="10"
       style="background:linear-gradient(to right, var(--color-surface), var(--color-primary))">
   </div>
 
   <!-- Intensity -->
   <div class="control-group">
     <div class="control-label"><span>Mouse Influence</span><span class="color-value" id="influenceVal">50%</span></div>
-    <input type="range" class="color-slider" id="influenceControl" min="0" max="100" value="50"
+    <input type="range" class="color-slider" id="influenceControl" aria-label="Mouse influence" min="0" max="100" value="50"
       style="background:linear-gradient(to right, var(--color-surface), var(--color-primary))">
   </div>
 
   <!-- Saturation -->
   <div class="control-group">
     <div class="control-label"><span>Saturation</span><span class="color-value" id="satVal">80%</span></div>
-    <input type="range" class="color-slider" id="satControl" min="20" max="100" value="80"
+    <input type="range" class="color-slider" id="satControl" aria-label="Saturation" min="20" max="100" value="80"
       style="background:linear-gradient(to right, hsl(0,20%,50%),hsl(0,100%,60%))">
   </div>
 

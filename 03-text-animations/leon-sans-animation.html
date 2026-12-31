@@ -59,13 +59,24 @@ canvas#mainCanvas{
   font-size:.72rem;color:var(--muted);text-align:right;line-height:1.8;
 }
 .info span{color:var(--primary);font-weight:700}
+  :focus-visible { outline: 2px solid #fff !important; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
 </style>
 </head>
 <body>
 
 <canvas id="mainCanvas"></canvas>
 
-<input type="text" class="text-input" id="textInput" value="LEON" maxlength="8" placeholder="Type text…">
+<input type="text" class="text-input" id="textInput" aria-label="Text to animate" value="LEON" maxlength="8" placeholder="Type text…">
 
 <div class="controls">
   <button class="ctrl-btn active" data-effect="assemble">Assemble</button>

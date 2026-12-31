@@ -344,6 +344,16 @@
       font-size: 0.75rem;
       color: #3a4a5e;
     }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
   </style>
 </head>
 <body>
@@ -470,7 +480,7 @@
       '           ,(((,*',
       '         ,((((((((,,,',
       '      ,,,*,,,,,,,,,,,,,,,,',
-      '    ,(((((///*******,      *,
+      '    ,(((((///*******,      *,',
       '  ,((((///**,,,,,***,       *,',
       '  (((//**,((//***,***        *,',
       '  ((//**,((///**,****         *',
@@ -639,7 +649,6 @@
               span.className = 'ascii-char cyan';
               span.textContent = line[i] === ' ' ? '\u00A0' : line[i];
               span.dataset.delay = String(ci * 6);
-              lineDiv.appendChild(span);
               lineDiv.appendChild(span);
               ci++;
             }

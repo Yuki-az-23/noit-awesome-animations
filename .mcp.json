@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "noit-awesome-animations": { "command": "node", "args": ["mcp/server.mjs"] }
+  }
+}

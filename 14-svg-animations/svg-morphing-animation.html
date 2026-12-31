@@ -117,6 +117,17 @@ body{
 
 /* ── info text ── */
 .info{font-size:.78rem;color:var(--muted);text-align:center;margin-top:16px;line-height:1.6}
+  :focus-visible { outline: 2px solid #fff !important; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -168,7 +179,7 @@ body{
     <!-- Speed -->
     <div class="speed-row">
       <span class="speed-label">Speed</span>
-      <input type="range" class="speed-slider" id="speedSlider" min="200" max="3000" value="1200" step="100">
+      <input type="range" class="speed-slider" id="speedSlider" aria-label="Animation speed" min="200" max="3000" value="1200" step="100">
       <span class="speed-label" id="speedValue">1.2s</span>
     </div>
 

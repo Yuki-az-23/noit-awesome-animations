@@ -305,6 +305,17 @@
     .char { font-size: clamp(2rem, 10vw, 3.5rem); }
     .phrase { padding: 1rem; }
   }
+  :focus-visible { outline: 2px solid #fff !important; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -399,6 +410,7 @@ PHRASES.forEach((phrase, i) => {
   // Create indicator dot
   const dot = document.createElement('button');
   dot.className = 'indicator';
+  dot.setAttribute('aria-label', `Go to phrase ${i + 1}`);
   dot.onclick = () => goTo(i);
   indicators.appendChild(dot);
 });
