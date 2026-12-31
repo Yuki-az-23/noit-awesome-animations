@@ -237,7 +237,7 @@
   .card-wrap { display: flex; flex-direction: column; }
   .card-wrap .card { flex: 1; border-radius: 10px 10px 0 0; }
   .card-wrap:has(.card.hidden) { display: none; }
-  .card-more { font: 600 0.78rem inherit; font-family: inherit; color: var(--text); background: var(--surface-light); border: 1px solid var(--border); border-top: 0; border-radius: 0 0 10px 10px; padding: 0.7rem; cursor: pointer; }
+  .card-more { font-family: inherit; font-weight: 600; font-size: 0.78rem; line-height: 1.4; color: var(--text); background: var(--surface-light); border: 1px solid var(--border); border-top: 0; border-radius: 0 0 10px 10px; padding: 0.7rem; cursor: pointer; }
   .card-more:hover { background: var(--secondary); }
   #details { margin: auto; width: min(680px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 1.75rem; color: var(--text); background: var(--surface-light); border: 1px solid rgba(255,255,255,0.18); border-radius: 16px; line-height: 1.55; }
   #details::backdrop { background: rgba(5,5,12,0.75); }
@@ -249,7 +249,7 @@
   #details select, #details textarea { width: 100%; font: inherit; color: var(--text); background: var(--bg); border: 1px solid rgba(255,255,255,0.25); border-radius: 8px; padding: 0.6rem; }
   #details textarea { height: 11rem; margin-top: 0.6rem; font: 0.8rem/1.5 ui-monospace, Menlo, Consolas, monospace; resize: vertical; }
   .d-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 0.9rem; }
-  .d-actions > a, .d-actions > button { font: 600 0.9rem inherit; font-family: inherit; padding: 0.65rem 1.1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.25); background: none; color: var(--text); text-decoration: none; cursor: pointer; }
+  .d-actions > a, .d-actions > button { font-family: inherit; font-weight: 600; font-size: 0.9rem; line-height: 1.4; padding: 0.65rem 1.1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.25); background: none; color: var(--text); text-decoration: none; cursor: pointer; }
   .d-actions > #d-copy { background: #c92a48; border-color: #c92a48; color: #fff; }
   @media (max-width: 480px) { #details dl { grid-template-columns: 1fr; } #details dd { margin-bottom: 0.4rem; } }
   .hidden { display: none !important; }
