@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Look-At Character</title>
+<meta name="description" content="A layered 3D owl turns its head and eyes to follow your cursor or finger">
+<style>
+:root{--bg:#0f0f1a;--text:#f0eff4;--muted:#a9a9bb}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif}
+.intro{min-height:88vh;display:grid;place-content:center;justify-items:center;text-align:center;padding:4rem 1.5rem;gap:1rem}
+.intro h1{font-size:clamp(2.4rem,7vw,5.2rem);line-height:1;letter-spacing:-.04em;max-width:14ch}
+.intro p{color:var(--muted);font-size:1.1rem;line-height:1.6;max-width:46ch}
+.credit{padding:3rem 1.5rem;text-align:center;color:var(--muted);font-size:.85rem;line-height:1.7}.credit a{color:var(--text)}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:4px}
+</style>
+<style>
+body{overflow-x:clip}.perch{min-height:74vh;display:grid;place-items:center;perspective:900px;touch-action:pan-y}
+.owl{--u:min(3.6px,.92vw);width:calc(100*var(--u));height:calc(100*var(--u));position:relative;transform-style:preserve-3d;will-change:transform}
+.owl>*{position:absolute}
+.ear{width:26%;height:30%;top:-9%;background:#7a4b2a;clip-path:polygon(50% 0,100% 100%,0 100%);transform:translateZ(-14px)}.ear.a{left:8%;rotate:-16deg}.ear.b{right:8%;rotate:16deg}
+.back{inset:3% -2% -2%;border-radius:48% 48% 46% 46%;background:#5d3820;transform:translateZ(-34px)}
+.mid{inset:1%;border-radius:48% 48% 46% 46%;background:#7a4b2a;transform:translateZ(-16px)}
+.head{inset:0 2% 2%;border-radius:48% 48% 46% 46%;background:radial-gradient(circle at 50% 30%,#a86c3f,#8a5631 70%)}
+.disc{width:52%;height:58%;top:19%;border-radius:50% 50% 60% 60%;background:#f2dcb8;transform:translateZ(16px)}.disc.a{left:1%}.disc.b{right:1%}
+.eye{width:34%;aspect-ratio:1;top:27%;border-radius:50%;background:#ffb52e;transform:translateZ(30px);overflow:hidden;box-shadow:0 0 0 calc(2*var(--u)) #3a2414}.eye.a{left:10%}.eye.b{right:10%}
+.eye i{position:absolute;inset:23%;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 13%,transparent 14%),#17100a;transform:translate(var(--ex,0),var(--ey,0))}
+.eye::after{content:"";position:absolute;inset:-2%;background:#c98a55;transform:translateY(calc(-101% + 101%*var(--lid,0)));transition:transform .09s}
+.beak{left:41%;top:52%;width:18%;height:22%;background:linear-gradient(90deg,#f08a24 50%,#cc6a10 50%);clip-path:polygon(50% 100%,0 0,100% 0);transform:translateZ(46px)}
+.brow{width:36%;height:9%;top:18%;background:#5d3820;border-radius:99px;transform:translateZ(38px)}.brow.a{left:7%;rotate:16deg}.brow.b{right:7%;rotate:-16deg}
+</style>
+</head>
+<body>
+<header class="intro" style="min-height:auto;padding-bottom:0"><h1>It is looking at you</h1><p>Move the cursor, or drag a finger. Leave it alone and it looks around.</p></header>
+<main class="perch" id="perch"><div class="owl" id="owl" role="img" aria-label="Cartoon owl that watches the cursor"><div class="back"></div><div class="ear a"></div><div class="ear b"></div><div class="mid"></div><div class="head"></div><div class="disc a"></div><div class="disc b"></div><div class="eye a"><i></i></div><div class="eye b"><i></i></div><div class="brow a"></div><div class="brow b"></div><div class="beak"></div></div></main>
+<footer class="credit">Original code © 2026 YUKI-AZ-23, MIT License. Visual idea inspired by the portfolio of <a href="https://shimiv.design/work/cato-client">Shimi Volkovich</a>. No code or artwork is copied.<br><a href="../index.html">All demos</a></footer>
+<script>
+const owl=document.getElementById('owl'),still=matchMedia('(prefers-reduced-motion: reduce)');let tx=0,ty=0,x=0,y=0,seen=-1e9;
+const look=e=>{const r=owl.parentElement.getBoundingClientRect();tx=Math.max(-1,Math.min(1,(e.clientX-r.x-r.width/2)/(innerWidth/2)));ty=Math.max(-1,Math.min(1,(e.clientY-r.y-r.height/2)/(innerHeight/2)));seen=performance.now()};
+addEventListener('pointermove',look,{passive:true});addEventListener('pointerdown',look,{passive:true});
+function loop(now){if(!still.matches&&now-seen>3500){tx=Math.sin(now/1700)*.7;ty=Math.sin(now/2300)*.35}
+ x+=(tx-x)*.1;y+=(ty-y)*.1;const k=still.matches?0:1; // Reduced motion: only the pupils move
+ owl.style.transform=`rotateY(${x*38*k}deg) rotateX(${-y*28*k}deg) rotateZ(${x*y*8*k}deg)`;owl.style.setProperty('--ex',x*34+'%');owl.style.setProperty('--ey',y*34+'%');requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+(function blink(){setTimeout(()=>{if(!still.matches){owl.style.setProperty('--lid',1);setTimeout(()=>owl.style.setProperty('--lid',0),130)}blink()},1800+Math.random()*3200)})();
+</script>
+</body>
+</html>

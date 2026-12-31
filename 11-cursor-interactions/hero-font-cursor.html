@@ -272,6 +272,16 @@
     0%, 100% { opacity: 0; top: 5px; }
     50% { opacity: 1; top: 12px; }
   }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -431,9 +441,10 @@
       const influence = Math.max(0, 1 - dist / maxDist);
 
       // Color based on distance
-      const colorIndex = Math.floor((dist / maxDist) * (activeColors.length - 1));
+      const colorPos = Math.min(dist / maxDist, 1) * (activeColors.length - 1);
+      const colorIndex = Math.floor(colorPos);
       const nextColorIndex = Math.min(colorIndex + 1, activeColors.length - 1);
-      const colorT = (dist / maxDist) * (activeColors.length - 1) - colorIndex;
+      const colorT = colorPos - colorIndex;
       const color = lerpColor(activeColors[colorIndex], activeColors[nextColorIndex], colorT);
 
       if (interactionMode === 'magnetic') {
@@ -502,7 +513,7 @@
     const r = Math.round(ar + (br - ar) * t);
     const g = Math.round(ag + (bg - ag) * t);
     const bl = Math.round(ab + (bb - ab) * t);
-    return `rgb(${r},${g},${bl})`;
+    return '#' + [r, g, bl].map(v => v.toString(16).padStart(2, '0')).join('');
   }
 
   // Initial fade-in animation

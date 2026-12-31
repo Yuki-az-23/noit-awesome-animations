@@ -3,24 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="CSS and JavaScript Animations Library by YUKI-AZ-23. Explore 71 pure animation demos across 14 categories with zero dependencies.">
+<meta name="description" content="CSS and JavaScript Animations Library by YUKI-AZ-23. Explore 82 pure animation demos across 14 categories with zero dependencies.">
 <meta name="keywords" content="CSS animations, JavaScript animations, UI motion, hover effects, scroll animation, SVG animation, micro-interactions, frontend inspiration">
 <meta name="author" content="YUKI-AZ-23">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="theme-color" content="#0f0f1a">
 <meta property="og:type" content="website">
-<meta property="og:title" content="CSS and JS Animations Library - 71 Pure Demos">
+<meta property="og:title" content="CSS and JS Animations Library - 82 Pure Demos">
 <meta property="og:description" content="An awesome animation collection built with pure HTML, CSS, and JavaScript. Created by YUKI-AZ-23.">
 <meta property="og:url" content="https://noit2.com/">
 <meta property="og:site_name" content="YUKI-AZ-23 Animations">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CSS and JS Animations Library - 71 Pure Demos">
-<meta name="twitter:description" content="Browse 71 pure animation demos for scroll, hover, text, SVG, and 3D UI effects.">
+<meta name="twitter:title" content="CSS and JS Animations Library - 82 Pure Demos">
+<meta name="twitter:description" content="Browse 82 pure animation demos for scroll, hover, text, SVG, and 3D UI effects.">
 <link rel="canonical" href="https://noit2.com/">
 <link rel="api-catalog" href="/.well-known/api-catalog">
 <link rel="service-doc" href="/docs/api/">
 <link rel="alternate" type="text/markdown" href="/index.md" title="Markdown version for agents">
-<title>CSS & JS Animations Library — 71 Pure Demos</title>
+<title>CSS & JS Animations Library — 82 Pure Demos</title>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -234,10 +234,39 @@
     margin-top: 3rem;
   }
   footer a { color: var(--primary); text-decoration: underline; }
+  .card-wrap { display: flex; flex-direction: column; }
+  .card-wrap .card { flex: 1; border-radius: 10px 10px 0 0; }
+  .card-wrap:has(.card.hidden) { display: none; }
+  .card-more { font: 600 0.78rem inherit; font-family: inherit; color: var(--text); background: var(--surface-light); border: 1px solid var(--border); border-top: 0; border-radius: 0 0 10px 10px; padding: 0.7rem; cursor: pointer; }
+  .card-more:hover { background: var(--secondary); }
+  #details { margin: auto; width: min(680px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 1.75rem; color: var(--text); background: var(--surface-light); border: 1px solid rgba(255,255,255,0.18); border-radius: 16px; line-height: 1.55; }
+  #details::backdrop { background: rgba(5,5,12,0.75); }
+  #details h2 { font-size: 1.6rem; letter-spacing: -0.02em; margin-bottom: 0.25rem; }
+  #details h3 { font-size: 0.95rem; margin: 1.1rem 0 0.35rem; }
+  #details ul { padding-left: 1.2rem; }
+  #details dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1rem; font-size: 0.9rem; }
+  #details dt { font-weight: 600; } #details dd { color: var(--text-muted); }
+  #details select, #details textarea { width: 100%; font: inherit; color: var(--text); background: var(--bg); border: 1px solid rgba(255,255,255,0.25); border-radius: 8px; padding: 0.6rem; }
+  #details textarea { height: 11rem; margin-top: 0.6rem; font: 0.8rem/1.5 ui-monospace, Menlo, Consolas, monospace; resize: vertical; }
+  .d-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 0.9rem; }
+  .d-actions > a, .d-actions > button { font: 600 0.9rem inherit; font-family: inherit; padding: 0.65rem 1.1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.25); background: none; color: var(--text); text-decoration: none; cursor: pointer; }
+  .d-actions > #d-copy { background: #c92a48; border-color: #c92a48; color: #fff; }
+  @media (max-width: 480px) { #details dl { grid-template-columns: 1fr; } #details dd { margin-bottom: 0.4rem; } }
   .hidden { display: none !important; }
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
+  }
+  :focus-visible { outline: 2px solid #fff !important; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
   }
 </style>
 </head>
@@ -245,25 +274,25 @@
 
 <div class="hero">
   <h1>CSS & JS Animations</h1>
-  <p>A curated library of <strong>71 pure CSS + JS animation patterns</strong> inspired by the best on Awwwards. No frameworks, no dependencies.</p>
+  <p>A curated library of <strong>82 pure CSS + JS animation patterns</strong> inspired by the best on Awwwards. No frameworks, no dependencies.</p>
   <div class="badges">
-    <span class="badge"><span class="num">71</span> Demos</span>
+    <span class="badge"><span class="num">82</span> Demos</span>
     <span class="badge"><span class="num">14</span> Categories</span>
     <span class="badge">Pure CSS + JS</span>
     <span class="badge">Zero Deps</span>
   </div>
   <div class="search-box">
-    <input type="text" id="search" placeholder="Search animations..." autocomplete="off">
+    <input type="text" id="search" aria-label="Search animations" placeholder="Search animations..." autocomplete="off">
   </div>
 </div>
 
 <div class="categories" id="categories">
 
-<!-- 01 Scroll Animations (10) -->
+<!-- 01 Scroll Animations -->
 <div class="category" data-category="01-scroll-animations">
 <div class="category-header">
   <span class="category-num">01</span><h2 class="category-title">Scroll Animations</h2>
-  <span class="category-subtitle">10 demos</span>
+  <span class="category-subtitle">14 demos</span>
 </div>
 <div class="cards">
   <a class="card" href="01-scroll-animations/scroll-reveal.html" data-tags="IntersectionObserver stagger fade">
@@ -316,10 +345,30 @@
     <div class="card-body"><h3>ASCII Scroll Animation</h3><p>Retro terminal aesthetic with ASCII art that morphs on scroll</p>
     <div class="card-tags"><span class="card-tag">ASCII</span><span class="card-tag">retro</span></div></div>
   </a>
+  <a class="card" href="01-scroll-animations/css-scroll-timeline.html" data-tags="CSS only animation-timeline view scroll cube">
+    <div class="card-preview" style="background:linear-gradient(135deg,#ffd23f,#533483)"><span>📐</span></div>
+    <div class="card-body"><h3>CSS Scroll Timeline</h3><p>Progress bar, 3D card entrance and a turning cube with no JavaScript at all</p>
+    <div class="card-tags"><span class="card-tag">CSS only</span><span class="card-tag">timeline</span></div></div>
+  </a>
+  <a class="card" href="01-scroll-animations/scroll-3d-tunnel.html" data-tags="tunnel camera fly depth perspective">
+    <div class="card-preview" style="background:linear-gradient(135deg,#e94560,#1d2b9e)"><span>🌀</span></div>
+    <div class="card-body"><h3>Scroll 3D Tunnel</h3><p>The camera flies forward through a tunnel of frames and text as you scroll</p>
+    <div class="card-tags"><span class="card-tag">3D</span><span class="card-tag">camera</span></div></div>
+  </a>
+  <a class="card" href="01-scroll-animations/scroll-stacking-cards.html" data-tags="sticky stack cards depth pin">
+    <div class="card-preview" style="background:linear-gradient(135deg,#2f6f73,#c8492f)"><span>🗂️</span></div>
+    <div class="card-body"><h3>Scroll Stacking Cards</h3><p>Full-width cards stick and stack, and older cards tilt back into depth</p>
+    <div class="card-tags"><span class="card-tag">sticky</span><span class="card-tag">3D</span></div></div>
+  </a>
+  <a class="card" href="01-scroll-animations/scroll-velocity-marquee.html" data-tags="velocity skew marquee text speed">
+    <div class="card-preview" style="background:linear-gradient(135deg,#17130a,#b38b00)"><span>💨</span></div>
+    <div class="card-body"><h3>Scroll Velocity Marquee</h3><p>Rows of text speed up, reverse and lean with the speed of your scroll</p>
+    <div class="card-tags"><span class="card-tag">velocity</span><span class="card-tag">text</span></div></div>
+  </a>
 </div>
 </div>
 
-<!-- 02 Hover Animations (8) -->
+<!-- 02 Hover Animations -->
 <div class="category" data-category="02-hover-animations">
 <div class="category-header">
   <span class="category-num">02</span><h2 class="category-title">Hover Animations</h2>
@@ -369,11 +418,11 @@
 </div>
 </div>
 
-<!-- 03 Text Animations (8) -->
+<!-- 03 Text Animations -->
 <div class="category" data-category="03-text-animations">
 <div class="category-header">
   <span class="category-num">03</span><h2 class="category-title">Text Animations</h2>
-  <span class="category-subtitle">8 demos</span>
+  <span class="category-subtitle">9 demos</span>
 </div>
 <div class="cards">
   <a class="card" href="03-text-animations/kinetic-type.html" data-tags="kinetic stagger split characters">
@@ -416,14 +465,19 @@
     <div class="card-body"><h3>Intro Logotype Animation</h3><p>Cinematic 5-scene logo reveal with different letter techniques</p>
     <div class="card-tags"><span class="card-tag">cinematic</span><span class="card-tag">5 scenes</span></div></div>
   </a>
+  <a class="card" href="03-text-animations/scroll-text-fill.html" data-tags="text words opacity reading scroll">
+    <div class="card-preview" style="background:linear-gradient(135deg,#1a1a3e,#8a7420)"><span>✍️</span></div>
+    <div class="card-body"><h3>Scroll Text Fill</h3><p>A long statement lights up word by word at the speed of your scroll</p>
+    <div class="card-tags"><span class="card-tag">words</span><span class="card-tag">pin</span></div></div>
+  </a>
 </div>
 </div>
 
-<!-- 04 Transitions & Page (4) -->
+<!-- 04 Transitions & Page -->
 <div class="category" data-category="04-transitions-page">
 <div class="category-header">
   <span class="category-num">04</span><h2 class="category-title">Transitions & Page</h2>
-  <span class="category-subtitle">4 demos</span>
+  <span class="category-subtitle">5 demos</span>
 </div>
 <div class="cards">
   <a class="card" href="04-transitions-page/shape-transition.html" data-tags="clip-path circle diamond blob">
@@ -446,10 +500,15 @@
     <div class="card-body"><h3>Diagonal Crossing</h3><p>Diagonal stripe wipe transitions between sections</p>
     <div class="card-tags"><span class="card-tag">diagonal</span><span class="card-tag">wipe</span></div></div>
   </a>
+  <a class="card" href="04-transitions-page/view-transition-gallery.html" data-tags="view transitions shared element gallery">
+    <div class="card-preview" style="background:linear-gradient(135deg,#0e7c86,#a44a7a)"><span>🖼️</span></div>
+    <div class="card-body"><h3>View Transition Gallery</h3><p>A tile grows into a full detail page with the native View Transitions API</p>
+    <div class="card-tags"><span class="card-tag">native API</span><span class="card-tag">shared element</span></div></div>
+  </a>
 </div>
 </div>
 
-<!-- 05 Morphing & Shape (3) -->
+<!-- 05 Morphing & Shape -->
 <div class="category" data-category="05-morphing-shape">
 <div class="category-header">
   <span class="category-num">05</span><h2 class="category-title">Morphing & Shape</h2>
@@ -474,7 +533,7 @@
 </div>
 </div>
 
-<!-- 06 Gradient Background (3) -->
+<!-- 06 Gradient Background -->
 <div class="category" data-category="06-gradient-background">
 <div class="category-header">
   <span class="category-num">06</span><h2 class="category-title">Gradient Background</h2>
@@ -499,7 +558,7 @@
 </div>
 </div>
 
-<!-- 07 Menu & Navigation (4) -->
+<!-- 07 Menu & Navigation -->
 <div class="category" data-category="07-menu-navigation">
 <div class="category-header">
   <span class="category-num">07</span><h2 class="category-title">Menu & Navigation</h2>
@@ -529,7 +588,7 @@
 </div>
 </div>
 
-<!-- 08 Hero Animations (3) -->
+<!-- 08 Hero Animations -->
 <div class="category" data-category="08-hero-animations">
 <div class="category-header">
   <span class="category-num">08</span><h2 class="category-title">Hero Animations</h2>
@@ -554,7 +613,7 @@
 </div>
 </div>
 
-<!-- 09 Loader & Preloader (3) -->
+<!-- 09 Loader & Preloader -->
 <div class="category" data-category="09-loader-preloader">
 <div class="category-header">
   <span class="category-num">09</span><h2 class="category-title">Loader & Preloader</h2>
@@ -579,7 +638,7 @@
 </div>
 </div>
 
-<!-- 10 Slider & Gallery (5) -->
+<!-- 10 Slider & Gallery -->
 <div class="category" data-category="10-slider-gallery">
 <div class="category-header">
   <span class="category-num">10</span><h2 class="category-title">Slider & Gallery</h2>
@@ -614,11 +673,11 @@
 </div>
 </div>
 
-<!-- 11 Cursor Interactions (3) -->
+<!-- 11 Cursor Interactions -->
 <div class="category" data-category="11-cursor-interactions">
 <div class="category-header">
   <span class="category-num">11</span><h2 class="category-title">Cursor Interactions</h2>
-  <span class="category-subtitle">3 demos</span>
+  <span class="category-subtitle">4 demos</span>
 </div>
 <div class="cards">
   <a class="card" href="11-cursor-interactions/cursor-trail.html" data-tags="trail dots comet lines canvas">
@@ -636,14 +695,19 @@
     <div class="card-body"><h3>Hero Font Cursor</h3><p>Large text reacting to cursor — magnetic pull, wave, and scatter modes</p>
     <div class="card-tags"><span class="card-tag">font</span><span class="card-tag">3 modes</span></div></div>
   </a>
+  <a class="card" href="11-cursor-interactions/look-at-character.html" data-tags="character head eyes follow cursor owl">
+    <div class="card-preview" style="background:linear-gradient(135deg,#5d3820,#f08a24)"><span>🦉</span></div>
+    <div class="card-body"><h3>Look-At Character</h3><p>A layered 3D owl turns its head and eyes to follow your cursor or finger</p>
+    <div class="card-tags"><span class="card-tag">3D layers</span><span class="card-tag">character</span></div></div>
+  </a>
 </div>
 </div>
 
-<!-- 12 3D Effects (3) -->
+<!-- 12 3D Effects -->
 <div class="category" data-category="12-3d-effects">
 <div class="category-header">
   <span class="category-num">12</span><h2 class="category-title">3D Effects</h2>
-  <span class="category-subtitle">3 demos</span>
+  <span class="category-subtitle">7 demos</span>
 </div>
 <div class="cards">
   <a class="card" href="12-3d-effects/3d-fold-layout.html" data-tags="fold paper card book accordion">
@@ -661,10 +725,30 @@
     <div class="card-body"><h3>Desktop to Mobile Morph</h3><p>Device frame morphing from desktop monitor to mobile phone</p>
     <div class="card-tags"><span class="card-tag">morph</span><span class="card-tag">device</span></div></div>
   </a>
+  <a class="card" href="12-3d-effects/3d-phone-scroll-showcase.html" data-tags="phone device mockup rotate states app">
+    <div class="card-preview" style="background:linear-gradient(135deg,#17442a,#123c50)"><span>📱</span></div>
+    <div class="card-body"><h3>3D Phone Scroll Showcase</h3><p>A CSS-built phone turns in 3D while you scroll through the states of an app</p>
+    <div class="card-tags"><span class="card-tag">3D phone</span><span class="card-tag">states</span></div></div>
+  </a>
+  <a class="card" href="12-3d-effects/isometric-screen-wall.html" data-tags="isometric screens wall lightbox FLIP">
+    <div class="card-preview" style="background:linear-gradient(135deg,#1d4e89,#e4572e)"><span>🧱</span></div>
+    <div class="card-body"><h3>Isometric Screen Wall</h3><p>A tilted wall of app screens flattens as you scroll, and each screen opens on click</p>
+    <div class="card-tags"><span class="card-tag">isometric</span><span class="card-tag">FLIP</span></div></div>
+  </a>
+  <a class="card" href="12-3d-effects/exploded-layers.html" data-tags="exploded view layers product teardown">
+    <div class="card-preview" style="background:linear-gradient(135deg,#1c7a50,#2a5ea8)"><span>🧅</span></div>
+    <div class="card-body"><h3>Exploded Layers</h3><p>A smart speaker separates into labelled 3D layers as you scroll</p>
+    <div class="card-tags"><span class="card-tag">3D layers</span><span class="card-tag">teardown</span></div></div>
+  </a>
+  <a class="card" href="12-3d-effects/drag-rotate-object.html" data-tags="drag rotate inertia box product keyboard touch">
+    <div class="card-preview" style="background:linear-gradient(135deg,#5b2a86,#e4572e)"><span>📦</span></div>
+    <div class="card-body"><h3>Drag to Rotate Object</h3><p>A 3D product box that you spin with drag, touch or arrow keys, with inertia</p>
+    <div class="card-tags"><span class="card-tag">drag</span><span class="card-tag">inertia</span></div></div>
+  </a>
 </div>
 </div>
 
-<!-- 13 Micro-Interactions (8) -->
+<!-- 13 Micro-Interactions -->
 <div class="category" data-category="13-micro-interactions">
 <div class="category-header">
   <span class="category-num">13</span><h2 class="category-title">Micro-Interactions</h2>
@@ -714,7 +798,7 @@
 </div>
 </div>
 
-<!-- 14 SVG Animations (6) -->
+<!-- 14 SVG Animations -->
 <div class="category" data-category="14-svg-animations">
 <div class="category-header">
   <span class="category-num">14</span><h2 class="category-title">SVG Animations</h2>
@@ -758,10 +842,34 @@
 
 <footer>
   <p>Inspired by <a href="https://www.awwwards.com/awwwards/collections/css-js-animations/" target="_blank">Awwwards CSS & JS Animations Collection</a></p>
-  <p style="margin-top:0.5rem;">71 animations · 14 categories · 0 dependencies · Pure CSS + JS</p>
+  <p style="margin-top:0.5rem;">82 animations · 14 categories · 0 dependencies · Pure CSS + JS</p>
+  <p style="margin-top:0.5rem;">Some 3D demos are inspired by the portfolio of <a href="https://shimiv.design/work/cato-client" target="_blank" rel="noopener">Shimi Volkovich</a>. No code or artwork is copied.</p>
+  <p style="margin-top:0.5rem;">For agents: <a href="catalog.json">catalog.json</a> · <a href="llms.txt">llms.txt</a> · <a href="https://github.com/Yuki-az-23/noit-awesome-animations/blob/main/docs/agent-guide.md">MCP and WebMCP guide</a></p>
+  <p style="margin-top:0.5rem;">© 2026 YUKI-AZ-23 · <a href="LICENSE">MIT License</a></p>
   <p style="margin-top:0.5rem;">Creator: YUKI-AZ-23 · Website: <a href="https://noit2.com/" target="_blank" rel="noopener">noit2.com</a></p>
 </footer>
 
+<dialog id="details" aria-labelledby="d-title">
+  <h2 id="d-title"></h2>
+  <p id="d-purpose"></p>
+  <h3>Good for</h3>
+  <ul id="d-uses"></ul>
+  <h3>Devices</h3>
+  <dl id="d-devices"></dl>
+  <h3><label for="d-stack">Prompt for your system</label></h3>
+  <select id="d-stack"></select>
+  <textarea id="d-prompt" readonly aria-label="Prompt text"></textarea>
+  <div class="d-actions">
+    <button type="button" id="d-copy">Copy prompt</button>
+    <a id="d-open" href="#">Open demo</a>
+    <button type="button" id="d-close">Close</button>
+    <span id="d-status" role="status"></span>
+  </div>
+</dialog>
+
+<script src="assets/js/catalog.js"></script>
+<script src="assets/js/catalog-tools.js"></script>
+<script src="assets/js/catalog-ui.js"></script>
 <script>
 // Search filter
 const search = document.getElementById('search');
@@ -776,7 +884,7 @@ search.addEventListener('input', () => {
     catCards.forEach(card => {
       const h3 = card.querySelector('h3').textContent.toLowerCase();
       const p = card.querySelector('p').textContent.toLowerCase();
-      const tags = card.dataset.tags || '';
+      const tags = (card.dataset.tags || '').toLowerCase();
       const match = !q || h3.includes(q) || p.includes(q) || tags.includes(q);
       card.classList.toggle('hidden', !match);
       if (match) visible++;

@@ -29,7 +29,7 @@
       background: var(--color-bg);
       color: var(--color-text);
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     /* === Hero Section === */
@@ -52,7 +52,16 @@
           rgba(15, 15, 26, 0.1) 40%,
           rgba(15, 15, 26, 0.7) 100%
         ),
-        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80') center/cover no-repeat;
+        radial-gradient(1px 1px at 12% 22%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 31% 64%, #cfe3ff, transparent),
+        radial-gradient(1px 1px at 47% 18%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 68% 35%, #ffe9cf, transparent),
+        radial-gradient(1px 1px at 83% 58%, #fff, transparent),
+        radial-gradient(1px 1px at 91% 14%, #cfe3ff, transparent),
+        radial-gradient(ellipse 90% 45% at 50% 108%, #7cc4ff 0%, #1d5fae 22%, #0f3460 45%, transparent 72%),
+        radial-gradient(circle at 78% 24%, rgba(233, 69, 96, 0.45), transparent 38%),
+        radial-gradient(circle at 20% 30%, rgba(83, 52, 131, 0.65), transparent 45%),
+        #060a1c;
       transform: scale(1.5);
       transition: transform 0.05s linear;
       will-change: transform;
@@ -317,6 +326,16 @@
     @media (max-width: 600px) {
       .stats-row { grid-template-columns: 1fr; }
     }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
   </style>
 </head>
 <body>

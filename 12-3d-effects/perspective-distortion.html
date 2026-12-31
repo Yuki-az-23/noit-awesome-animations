@@ -67,7 +67,7 @@
   }
 
   .hero h1 {
-    font-size: 4.5rem;
+    font-size: clamp(2.4rem, 11vw, 4.5rem);
     font-weight: 900;
     background: linear-gradient(135deg, var(--color-primary), #ff6b81, #f9d56e);
     -webkit-background-clip: text;
@@ -426,6 +426,16 @@
     color: var(--color-muted);
     font-size: 0.85rem;
     border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
   }
 </style>
 </head>

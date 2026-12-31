@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drag to Rotate Object</title>
+<meta name="description" content="A 3D product box that you spin with drag, touch or arrow keys, with inertia">
+<style>
+:root{--bg:#0f0f1a;--text:#f0eff4;--muted:#a9a9bb}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif}
+.intro{min-height:88vh;display:grid;place-content:center;justify-items:center;text-align:center;padding:4rem 1.5rem;gap:1rem}
+.intro h1{font-size:clamp(2.4rem,7vw,5.2rem);line-height:1;letter-spacing:-.04em;max-width:14ch}
+.intro p{color:var(--muted);font-size:1.1rem;line-height:1.6;max-width:46ch}
+.credit{padding:3rem 1.5rem;text-align:center;color:var(--muted);font-size:.85rem;line-height:1.7}.credit a{color:var(--text)}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:4px}
+</style>
+<style>
+body{overflow-x:clip}.floor{min-height:78vh;display:grid;place-items:center;perspective:1300px;background:radial-gradient(ellipse at 50% 58%,#3b2b63,transparent 55%)}
+.box{--w:230px;--h:330px;--d:70px;width:var(--w);height:var(--h);position:relative;transform-style:preserve-3d;cursor:grab;touch-action:pan-y;border-radius:6px;will-change:transform;user-select:none}.box:active{cursor:grabbing}
+.box>div{position:absolute;left:50%;top:50%;backface-visibility:hidden;overflow:hidden;color:#fff6e3}
+.f,.b{width:var(--w);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--w)/-2)}.f{transform:translateZ(calc(var(--d)/2))}.b{transform:rotateY(180deg) translateZ(calc(var(--d)/2))}
+.l,.r{width:var(--d);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--d)/-2)}.r{transform:rotateY(90deg) translateZ(calc(var(--w)/2))}.l{transform:rotateY(-90deg) translateZ(calc(var(--w)/2))}
+.t,.u{width:var(--w);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--w)/-2)}.t{transform:rotateX(90deg) translateZ(calc(var(--h)/2));background:#ffcf56}.u{transform:rotateX(-90deg) translateZ(calc(var(--h)/2));background:#8d2b3a}
+.f{background:radial-gradient(circle at 62% 47%,#ffcf56 0 20%,transparent 20.4%),repeating-linear-gradient(#0000 0 14px,#2a1746 14px 20px) 0 100%/100% 42% no-repeat,linear-gradient(#5b2a86,#e4572e 70%);padding:18px}
+.f h2{font-size:2rem;line-height:.95;letter-spacing:-.03em}.f p{position:absolute;bottom:18px;font-weight:600}
+.b{background:#2a1746;padding:22px;line-height:1.6;font-size:.86rem}.b h3{font-size:1.1rem;margin-bottom:.6rem;color:#ffcf56}.b li{margin-left:1.1rem}
+.l,.r{background:#e4572e;display:grid;place-items:center;font-weight:800;font-size:1.35rem;writing-mode:vertical-rl}.l{background:#c9452a}
+.box .shine{inset:0;left:0;top:0;transform:translateZ(calc(var(--d)/2 + 1px));background:linear-gradient(105deg,transparent 40%,#fff5 50%,transparent 60%);background-size:260% 100%;background-position:var(--g,50%) 0;pointer-events:none}
+.hint{text-align:center;color:var(--muted);padding:0 1rem 3rem}
+</style>
+</head>
+<body>
+<header class="intro" style="min-height:auto;padding-bottom:0"><h1>Pick it up and turn it</h1><p>Drag or swipe the box. You can also focus it and press the arrow keys.</p></header>
+<main><div class="floor"><div class="box" id="box" tabindex="0" role="img" aria-label="Product box for Night Transit, a board game. Use the arrow keys to turn it.">
+<div class="f"><h2>Night<br>Transit</h2><p>2–5 players, 40 minutes</p></div><div class="b"><h3>In the box</h3><ul><li>54 route cards</li><li>5 wooden trams</li><li>1 folding city map</li><li>80 passenger tokens</li></ul><p style="margin-top:1rem">Build the last tram line home before the lights go out.</p></div>
+<div class="l">Night Transit</div><div class="r">Night Transit</div><div class="t"></div><div class="u"></div><div class="shine"></div></div></div><p class="hint">Release while you move, and the box keeps turning until friction stops it.</p></main>
+<footer class="credit">Original code © 2026 YUKI-AZ-23, MIT License. Visual idea inspired by the portfolio of <a href="https://shimiv.design/work/cato-client">Shimi Volkovich</a>. No code or artwork is copied.<br><a href="../index.html">All demos</a></footer>
+<script>
+const box=document.getElementById('box'),still=matchMedia('(prefers-reduced-motion: reduce)');let x=-12,y=-32,vx=0,vy=still.matches?0:.35,drag=null,raf=0;
+function draw(){x=Math.max(-65,Math.min(65,x));box.style.transform=`rotateX(${x}deg) rotateY(${y}deg)`;box.style.setProperty('--g',50+(((y%360)+540)%360-180)*1.6+'%')}
+function loop(){if(!drag){x+=vx;y+=vy;vx*=.95;vy*=.95;if(!still.matches)x+=(-12-x)*.02}draw();raf=drag||Math.abs(vx)+Math.abs(vy)>.02||(!still.matches&&Math.abs(x+12)>.2)?requestAnimationFrame(loop):0}
+const kick=()=>{raf||(raf=requestAnimationFrame(loop))};
+box.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};vx=vy=0;box.setPointerCapture(e.pointerId);kick()});
+box.addEventListener('pointermove',e=>{if(!drag)return;vy=(e.clientX-drag.x)*.45;vx=-(e.clientY-drag.y)*.35;y+=vy;x+=vx;drag={x:e.clientX,y:e.clientY}});
+const drop=()=>{if(!drag)return;drag=null;if(still.matches)vx=vy=0;kick()};box.addEventListener('pointerup',drop);box.addEventListener('pointercancel',drop);
+box.addEventListener('keydown',e=>{const k={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[1,0],ArrowDown:[-1,0]}[e.key];if(!k)return;e.preventDefault();if(still.matches){x+=k[0]*15;y+=k[1]*15}else{vx+=k[0]*1.4;vy+=k[1]*2}kick()});draw();kick();
+</script>
+</body>
+</html>

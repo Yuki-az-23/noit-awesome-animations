@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scroll Velocity Marquee</title>
+<meta name="description" content="Rows of text speed up, reverse and lean with the speed of your scroll">
+<style>
+:root{--bg:#0f0f1a;--text:#f0eff4;--muted:#a9a9bb}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif}
+.intro{min-height:88vh;display:grid;place-content:center;justify-items:center;text-align:center;padding:4rem 1.5rem;gap:1rem}
+.intro h1{font-size:clamp(2.4rem,7vw,5.2rem);line-height:1;letter-spacing:-.04em;max-width:14ch}
+.intro p{color:var(--muted);font-size:1.1rem;line-height:1.6;max-width:46ch}
+.credit{padding:3rem 1.5rem;text-align:center;color:var(--muted);font-size:.85rem;line-height:1.7}.credit a{color:var(--text)}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:4px}
+</style>
+<style>
+body{overflow-x:clip}.rows{padding:22vh 0 60vh;display:grid;gap:7vh}
+.row{white-space:nowrap;overflow:hidden;padding:.15em 0;font-weight:800;font-size:clamp(3rem,11vw,9rem);letter-spacing:-.04em;line-height:1}
+.row div{display:inline-block;will-change:transform}.row span{padding-right:.45em}.row:nth-child(even){color:transparent;-webkit-text-stroke:2px #eaeaea}.row:nth-child(3n){background:#ffd23f;color:#17130a;-webkit-text-stroke:0}
+</style>
+</head>
+<body>
+<header class="intro"><h1>Your scroll sets the pace</h1><p>Scroll slowly, then quickly. Change direction to reverse the rows.</p></header>
+<main class="rows" id="rows"></main>
+<footer class="credit">Original code © 2026 YUKI-AZ-23, MIT License.<br><a href="../index.html">All demos</a></footer>
+<script>
+const T=['Slow is smooth','Lean into the turn','Fresh out of the press','Keep it moving','Change direction','And breathe'],rows=document.getElementById('rows'),still=matchMedia('(prefers-reduced-motion: reduce)');
+T.forEach(t=>rows.insertAdjacentHTML('beforeend',`<div class="row"><div><span>${t}</span>${`<span aria-hidden="true">${t}</span>`.repeat(5)}</div></div>`));
+const R=[...rows.children].map((r,i)=>({in:r.firstElementChild,x:0,dir:i%2?-1:1,w:0}));const measure=()=>R.forEach(r=>r.w=r.in.scrollWidth/6);measure();addEventListener('resize',measure);
+let last=scrollY,v=0,way=1,prev=0,raf=0;
+function loop(now){const dt=Math.min(50,now-prev||16)/16.7;prev=now;const y=scrollY,raw=y-last;last=y;v+=(raw-v)*.12;if(Math.abs(raw)>1)way=Math.sign(raw);
+ for(const r of R){r.x-=r.dir*(way*1.2+v*.55)*dt;r.x=((r.x%r.w)-r.w)%r.w;r.in.style.transform=`translate3d(${r.x}px,0,0) skewX(${Math.max(-16,Math.min(16,-v*.28*r.dir))}deg)`}
+ raf=requestAnimationFrame(loop)}
+function set(){cancelAnimationFrame(raf);if(still.matches)R.forEach(r=>r.in.style.transform='');else{last=scrollY;raf=requestAnimationFrame(loop)}}still.addEventListener('change',set);set();
+</script>
+</body>
+</html>

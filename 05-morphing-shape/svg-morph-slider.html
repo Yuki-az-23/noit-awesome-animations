@@ -207,6 +207,16 @@
     pointer-events: none;
     z-index: 1;
   }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -408,6 +418,7 @@ slidesData.forEach((data, i) => {
   const dot = document.createElement('button');
   dot.className = `nav-dot${i === 0 ? ' active' : ''}`;
   dot.dataset.index = i;
+  dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
   dot.addEventListener('click', () => goToSlide(i));
   navDotsEl.appendChild(dot);
 });
@@ -450,6 +461,7 @@ document.head.appendChild(styleSheet);
 // ── Animation Engine ────────────────────────────
 const morphPathEl = document.getElementById('morphPath');
 const progressBar = document.getElementById('progressBar');
+morphPathEl.setAttribute('d', paths.reveal);
 
 // The path transition sequence for each slide change
 const transitionPaths = [
@@ -475,8 +487,8 @@ function goToSlide(targetIndex) {
 
   // Set target slide visible
   slides[toSlide].style.opacity = '1';
-  slides[toSlide].style.zIndex = '1';
-  slides[fromSlide].style.zIndex = '3';
+  slides[toSlide].style.zIndex = '3';
+  slides[fromSlide].style.zIndex = '1';
 
   // Parse the morph shape keyframes
   const pathFrom = parsePath(paths.hidden);
@@ -521,8 +533,8 @@ function goToSlide(targetIndex) {
       slides[toSlide].classList.add('active');
       slides[toSlide].style.zIndex = '2';
 
-      // Hide mask
-      morphPathEl.setAttribute('d', paths.hidden);
+      // Keep the mask fully open while the slide is idle
+      morphPathEl.setAttribute('d', paths.reveal);
 
       dots[fromSlide].classList.remove('active');
       dots[toSlide].classList.add('active');

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>View Transition Gallery</title>
+<meta name="description" content="A tile grows into a full detail page with the native View Transitions API">
+<style>
+:root{--bg:#0f0f1a;--text:#f0eff4;--muted:#a9a9bb}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif}
+.intro{min-height:88vh;display:grid;place-content:center;justify-items:center;text-align:center;padding:4rem 1.5rem;gap:1rem}
+.intro h1{font-size:clamp(2.4rem,7vw,5.2rem);line-height:1;letter-spacing:-.04em;max-width:14ch}
+.intro p{color:var(--muted);font-size:1.1rem;line-height:1.6;max-width:46ch}
+.credit{padding:3rem 1.5rem;text-align:center;color:var(--muted);font-size:.85rem;line-height:1.7}.credit a{color:var(--text)}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:4px}
+</style>
+<style>
+main{max-width:1040px;margin:auto;padding:0 1.25rem 12vh}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem}
+.grid button{border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0}
+.pic{display:block;aspect-ratio:4/5;border-radius:18px;background:var(--a)}.grid b{display:block;padding:.7rem .2rem;font-size:1.05rem;width:fit-content}
+.detail{display:grid;grid-template-columns:1.1fr 1fr;gap:2.5rem;align-items:center;min-height:70vh}.detail .pic{aspect-ratio:1}.detail h2{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1;letter-spacing:-.03em;margin-bottom:1rem;width:fit-content}.detail p{color:var(--muted);line-height:1.6;margin-bottom:1.6rem}
+.detail button{padding:.75rem 1.5rem;border-radius:99px;border:0;background:#fff;color:#111;font:inherit;font-weight:600;cursor:pointer}
+@media(max-width:700px){.detail{grid-template-columns:1fr}}
+::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
+</style>
+</head>
+<body>
+<header class="intro" style="min-height:44vh"><h1>One element, two pages</h1><p>Select a tile. The browser moves the same picture and title to their new places.</p></header>
+<main id="app"></main>
+<footer class="credit">Original code © 2026 YUKI-AZ-23, MIT License.<br><a href="../index.html">All demos</a></footer>
+<script>
+const D=[['Dune','Wind draws the lines. The next storm erases them.','repeating-radial-gradient(circle at 20% 120%,#e8a85c 0 18px,#c97f3a 18px 36px)'],['Reef','Colour depends on depth, light and time of day.','radial-gradient(circle at 30% 70%,#ff7e6b 18%,transparent 19%),radial-gradient(circle at 72% 48%,#ffd166 13%,transparent 14%),linear-gradient(#0e7c86,#07364a)'],['Moss','The softest thing on the hardest rock.','radial-gradient(circle at 25% 30%,#9ccc65 22%,transparent 23%),radial-gradient(circle at 70% 65%,#558b2f 30%,transparent 31%),#33691e'],['Ember','Heat remains after the flame has gone.','conic-gradient(from 210deg at 50% 100%,#2a0f0a 0 20%,#e4572e 25%,#ffc145 33%,#e4572e 41%,#2a0f0a 46%)'],['Glacier','A river that moves one metre each day.','linear-gradient(115deg,#e6f6ff 30%,#9bd3f0 30% 52%,#4a9cc9 52% 74%,#e6f6ff 74%)'],['Dusk','Ten minutes when every wall turns pink.','linear-gradient(#2b2350,#a44a7a 48%,#f6a76c 74%,#33203f 74%)']];
+const app=document.getElementById('app');
+const grid=()=>{app.innerHTML='<div class="grid">'+D.map((d,i)=>`<button data-i="${i}"><span class="pic" style="--a:${d[2]}"></span><b>${d[0]}</b></button>`).join('')+'</div>'};
+const detail=i=>{app.innerHTML=`<article class="detail"><div class="pic" style="--a:${D[i][2]}"></div><div><h2 tabindex="-1">${D[i][0]}</h2><p>${D[i][1]}</p><button data-back="${i}">Back to gallery</button></div></article>`};
+// Name only the selected pair, so the browser knows which elements match
+const tag=i=>{const g=app.querySelector(`[data-i="${i}"]`)||app;const p=g.querySelector('.pic'),t=g.querySelector('b,h2');p.style.viewTransitionName='pic';t.style.viewTransitionName='title'};
+const go=(i,render,after)=>{const run=()=>{render();tag(i);after()};if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches)return run();tag(i);document.startViewTransition(run)};
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.back!==undefined){const i=b.dataset.back;go(i,grid,()=>app.querySelector(`[data-i="${i}"]`).focus({preventScroll:true}))}else go(b.dataset.i,()=>detail(b.dataset.i),()=>app.querySelector('h2').focus({preventScroll:true}))});grid();
+</script>
+</body>
+</html>

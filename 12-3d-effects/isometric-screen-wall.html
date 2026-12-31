@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isometric Screen Wall</title>
+<meta name="description" content="A tilted wall of app screens flattens as you scroll, and each screen opens on click">
+<style>
+:root{--bg:#0f0f1a;--text:#f0eff4;--muted:#a9a9bb}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif}
+.intro{min-height:88vh;display:grid;place-content:center;justify-items:center;text-align:center;padding:4rem 1.5rem;gap:1rem}
+.intro h1{font-size:clamp(2.4rem,7vw,5.2rem);line-height:1;letter-spacing:-.04em;max-width:14ch}
+.intro p{color:var(--muted);font-size:1.1rem;line-height:1.6;max-width:46ch}
+.credit{padding:3rem 1.5rem;text-align:center;color:var(--muted);font-size:.85rem;line-height:1.7}.credit a{color:var(--text)}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:4px}
+</style>
+<style>
+.track{height:360vh}.stage{position:sticky;top:0;height:100vh;overflow:hidden;perspective:1600px;display:grid;grid-template:100%/100%;place-items:center}
+.wall{display:grid;grid-template-columns:repeat(5,170px);gap:26px;transform-style:preserve-3d;will-change:transform}
+.col{display:grid;gap:26px;will-change:transform}
+.shot{width:170px;aspect-ratio:9/18.5;border:0;border-radius:24px;padding:14px 12px;background:var(--c);color:var(--k);cursor:pointer;text-align:left;font:inherit;display:flex;flex-direction:column;gap:9px;box-shadow:0 0 0 4px #20222c,-18px 24px 30px #0008;transition:box-shadow .3s,translate .3s}
+.shot:hover{translate:0 -10px;box-shadow:0 0 0 4px #fff,-26px 36px 40px #0009}
+.shot strong{font-size:1.05rem;letter-spacing:-.02em;line-height:1.1;margin-top:10px}
+.shot i{display:block;border-radius:9px;background:currentColor;opacity:.16;height:24px}.shot i.big{flex:1;opacity:.24;border-radius:14px}.shot i.round{width:74%;align-self:center;height:auto;aspect-ratio:1;border-radius:50%;opacity:.3}.shot i.s{width:60%}
+dialog{border:0;background:none;margin:auto;overflow:visible;text-align:center}dialog::backdrop{background:#07080eea}
+dialog .shot{width:min(300px,38vh);padding:26px 22px;gap:16px;margin:auto;cursor:default}dialog .shot:hover{translate:none}dialog .shot i{height:42px}dialog .shot i.round{height:auto}dialog .shot strong{font-size:1.8rem}
+dialog button.x{margin-top:1.4rem;padding:.7rem 1.6rem;border-radius:99px;border:0;font:600 1rem inherit;font-family:inherit;background:#fff;color:#111;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="intro"><h1>A wall of screens</h1><p>Scroll to lay the wall flat. Select a screen to enlarge it.</p></header>
+<main class="track" id="track"><div class="stage"><div class="wall" id="wall"></div></div></main>
+<dialog id="dlg" aria-label="Enlarged screen"><div id="slot"></div><button class="x" id="x">Close</button></dialog>
+<footer class="credit">Original code © 2026 YUKI-AZ-23, MIT License. Visual idea inspired by the portfolio of <a href="https://shimiv.design/work/cato-client">Shimi Volkovich</a>. No code or artwork is copied.<br><a href="../index.html">All demos</a></footer>
+<script>
+const wall=document.getElementById('wall'),track=document.getElementById('track'),dlg=document.getElementById('dlg'),slot=document.getElementById('slot'),still=matchMedia('(prefers-reduced-motion: reduce)');
+const names=['Today','Tide times','Send a parcel','Night bus','Bread log','Receipts','Climb plan','Quiet hours','Field notes','Shared cart','Sunrise','Repairs','Pool lanes','Seed swap','Bike dock','Lost & found','Call sheet','Dose timer','Room keys','Star chart'];
+const pal=[['#f2efe6','#1d2b24'],['#1d4e89','#dff0ff'],['#ffb627','#3a2300'],['#251f47','#c9beff'],['#e4572e','#fff1ea'],['#cfe8d5','#123d22'],['#101418','#8ef0c1']];
+const parts=['<i class="big"></i><i></i><i class="s"></i>','<i class="round"></i><i></i><i></i>','<i></i><i></i><i></i><i class="big"></i>','<i class="s"></i><i class="big"></i><i class="big"></i>'];
+const cols=[];names.forEach((n,i)=>{const c=i%5;if(!cols[c]){cols[c]=document.createElement('div');cols[c].className='col';wall.append(cols[c])}
+ const b=document.createElement('button'),[bg,k]=pal[(i*3+c)%7];b.className='shot';b.style.cssText=`--c:${bg};--k:${k}`;b.innerHTML=`<strong>${n}</strong>${parts[(i+c)%4]}`;b.setAttribute('aria-label','Enlarge: '+n);b.onclick=()=>open(b);cols[c].append(b)});
+function open(b){const big=document.createElement('div');big.className='shot';big.style.cssText=b.style.cssText;big.innerHTML=b.innerHTML;slot.replaceChildren(big);const from=b.getBoundingClientRect();dlg.showModal();
+ if(still.matches)return;const to=big.getBoundingClientRect(); // FLIP: start at the tile, end in the centre
+ big.animate([{transform:`translate(${from.x+from.width/2-to.x-to.width/2}px,${from.y+from.height/2-to.y-to.height/2}px) rotateX(40deg) rotateZ(-20deg) scale(${from.width/to.width})`},{transform:'none'}],{duration:520,easing:'cubic-bezier(.16,1,.3,1)'})}
+document.getElementById('x').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+function draw(){const r=track.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))),q=still.matches?1:1-(1-Math.min(1,p*1.25))**3,fit=Math.min(1,innerWidth/760);
+ wall.style.transform=`translateZ(${(1-q)*-260}px) rotateX(${(1-q)*54}deg) rotateZ(${(1-q)*-36}deg) scale(${fit*(1-.12*(1-q))})`;
+ cols.forEach((c,i)=>c.style.transform=`translateY(${still.matches?0:(i%2?1:-1)*(p-.5)*300}px)`)}
+let t=0;const kick=()=>{t||(t=requestAnimationFrame(()=>{t=0;draw()}))};addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);draw();
+</script>
+</body>
+</html>

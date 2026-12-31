@@ -244,6 +244,17 @@
     #circleSection .path-svg { height: 350px; }
     #bezierSection .path-svg { height: 300px; }
   }
+  canvas { max-width: 100%; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -324,7 +335,7 @@
     </div>
     <div class="speed-control">
       <label>Speed</label>
-      <input type="range" id="spiroSpeed" min="0.2" max="3" step="0.1" value="1">
+      <input type="range" id="spiroSpeed" aria-label="Drawing speed" min="0.2" max="3" step="0.1" value="1">
       <span class="speed-value" id="spiroSpeedVal">1x</span>
     </div>
   </section>

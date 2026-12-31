@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scroll Stacking Cards</title>
+<meta name="description" content="Full-width cards stick and stack, and older cards tilt back into depth">
+<style>
+:root{--bg:#0f0f1a;--text:#f0eff4;--muted:#a9a9bb}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif}
+.intro{min-height:88vh;display:grid;place-content:center;justify-items:center;text-align:center;padding:4rem 1.5rem;gap:1rem}
+.intro h1{font-size:clamp(2.4rem,7vw,5.2rem);line-height:1;letter-spacing:-.04em;max-width:14ch}
+.intro p{color:var(--muted);font-size:1.1rem;line-height:1.6;max-width:46ch}
+.credit{padding:3rem 1.5rem;text-align:center;color:var(--muted);font-size:.85rem;line-height:1.7}.credit a{color:var(--text)}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:4px}
+</style>
+<style>
+.stack{max-width:980px;margin:0 auto;padding:0 1.25rem 30vh}
+.slot{height:100vh;position:sticky;top:0;display:grid;place-items:center;perspective:1300px}
+.panel{width:100%;height:min(68vh,520px);border-radius:28px;padding:clamp(1.5rem,5vw,3.5rem);background:var(--c);color:var(--k);transform-origin:50% 0;will-change:transform;display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:end;box-shadow:0 -10px 50px #0006;overflow:hidden}
+.panel h2{font-size:clamp(2rem,5.5vw,4rem);line-height:1;letter-spacing:-.03em;margin-bottom:.8rem}.panel p{line-height:1.55;font-size:1.05rem;max-width:32ch}
+.art{align-self:stretch;border-radius:18px;background:var(--a)}
+@media(max-width:640px){.panel{grid-template-columns:1fr;grid-template-rows:1fr auto}.art{order:-1}}
+</style>
+</head>
+<body>
+<header class="intro"><h1>Stacked in depth</h1><p>Each card sticks to the screen. The next card covers it, and the older card leans back.</p></header>
+<main class="stack" id="stack">
+<section class="slot"><div class="panel" style="--c:#f1e3c6;--k:#2b2114;--a:radial-gradient(circle at 50% 100%,#d9793d 38%,#edb768 39% 58%,#f7d99a 59%)"><div><h2>Dawn</h2><p>First light. The kiln warms slowly for two hours.</p></div><div class="art"></div></div></section>
+<section class="slot"><div class="panel" style="--c:#2f6f73;--k:#e8fbf7;--a:repeating-linear-gradient(0deg,#1f5154 0 16px,#4b9a98 16px 32px)"><div><h2>Noon</h2><p>Clay is cut, weighed and wedged into even blocks.</p></div><div class="art"></div></div></section>
+<section class="slot"><div class="panel" style="--c:#c8492f;--k:#fff0e8;--a:conic-gradient(from 45deg,#f6a13a 0 25%,#8a2716 0 50%,#f6a13a 0 75%,#8a2716 0)"><div><h2>Dusk</h2><p>Glaze goes on in three thin coats, never one thick coat.</p></div><div class="art"></div></div></section>
+<section class="slot"><div class="panel" style="--c:#23204a;--k:#e4e0ff;--a:radial-gradient(circle at 68% 34%,#f3efd2 15%,transparent 15.5%),radial-gradient(circle at 25% 65%,#fff 1%,transparent 1.5%),radial-gradient(circle at 45% 20%,#fff 1%,transparent 1.5%),#3a3580"><div><h2>Night</h2><p>The door closes. Nobody opens it until morning.</p></div><div class="art"></div></div></section>
+</main>
+<footer class="credit">Original code © 2026 YUKI-AZ-23, MIT License.<br><a href="../index.html">All demos</a></footer>
+<script>
+const slots=[...document.querySelectorAll('.slot')],still=matchMedia('(prefers-reduced-motion: reduce)');
+function draw(){if(still.matches)return slots.forEach(s=>s.firstElementChild.style.transform='');const s0=document.getElementById('stack').getBoundingClientRect().top;
+ slots.forEach((s,i)=>{const d=Math.max(0,Math.min(slots.length-1-i,-s0/innerHeight-i)); // number of cards on top of this one
+ s.firstElementChild.style.transform=`translateY(${-d*26}px) scale(${1-d*.06}) rotateX(${-Math.min(d,1)*9}deg)`;s.firstElementChild.style.filter=`brightness(${1-d*.16})`})}
+let t=0;const kick=()=>{t||(t=requestAnimationFrame(()=>{t=0;draw()}))};addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);draw();
+</script>
+</body>
+</html>

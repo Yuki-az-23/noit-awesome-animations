@@ -218,6 +218,16 @@
     60%{opacity:1;transform:scale(1.2) translate(var(--bx),var(--by))}
     100%{opacity:0;transform:scale(.3) translate(var(--bx),calc(var(--by) - 14px))}
   }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
 </style>
 </head>
 <body>
