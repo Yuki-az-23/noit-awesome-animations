@@ -4,7 +4,7 @@ Created by YUKI-AZ-23.
 
 This is the markdown representation of the homepage for AI agents requesting text/markdown.
 
-- Site: https://noit2.com/
+- Site: https://yuki-az-23.github.io/noit-awesome-animations/
 - Demos: 82
 - Categories: 14
 - Stack: HTML, CSS, JavaScript

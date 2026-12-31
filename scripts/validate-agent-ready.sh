@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BASE_URL="${1:-https://noit2.com}"
+BASE_URL="${1:-https://yuki-az-23.github.io/noit-awesome-animations}"
 
 ENDPOINTS=(
   "/"

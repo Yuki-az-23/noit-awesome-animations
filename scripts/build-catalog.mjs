@@ -23,7 +23,7 @@ const table = categories.map(c => `### ${c}\n\n` + list.filter(a => a.category =
 const between = (text, body) => text.replace(/(<!-- catalog:start -->)[\s\S]*?(<!-- catalog:end -->)/, (_, a, b) => `${a}\n${body}\n${b}`);
 const count = text => text.replace(/\b\d+(\+?)(?= (?:pure (?:CSS|animation)|Pure Demos|animations ·|demos in))/g, n).replace(/(<span class="num">)\d+(<\/span> Demos)/, `$1${n}$2`).replace(/(- Demos: )\d+\+?/, `$1${n}`);
 
-const site = 'https://noit2.com/';
+const site = catalog.baseUrl;
 let sitemap = read('sitemap.xml');
 for (const f of files) if (!sitemap.includes(`<loc>${site}${f}</loc>`))
   sitemap = sitemap.replace('</urlset>', `  <url>\n    <loc>${site}${f}</loc>\n    <lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n</urlset>`);
